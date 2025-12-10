@@ -1,16 +1,71 @@
-# React + Vite
+# NutriChef – Calorie-Aware Recipe Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+NutriChef is a pixel-styled recipe search app that helps users discover calorie-aware meals based on the ingredients they have at home.
 
-Currently, two official plugins are available:
+The app uses **TheMealDB** via a small **Express proxy** to avoid CORS issues and shows results as clickable recipe cards with step-by-step instructions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🔍 **Ingredient search**
+  - Type ingredients like `chicken, rice, tomato`
+  - Automatically fetches matching recipes from the API
 
-## Expanding the ESLint configuration
+- 🧱 **Recipe cards**
+  - Meal image, name and category
+  - Clean grid layout with hover feedback
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 📖 **Step-by-step modal**
+  - Click a card to open a modal with detailed instructions
+  - Instructions are fetched **on demand** by recipe id
+
+- 🎮 **Pixel-inspired UI**
+  - Repeating pixel background
+  - Simple centered content panel for readability
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend:** React + Vite (JavaScript, functional components & hooks)
+- **Backend:** Node.js + Express + CORS (API proxy)
+- **API:** [TheMealDB](https://www.themealdb.com/)
+- **Tooling:** Vite dev server with `/api` proxy, npm scripts
+
+---
+
+## 📁 Project Structure
+
+```text
+nutrichef-recipe-explorer/
+├─ server/
+│  └─ index.js          # Express proxy to TheMealDB
+├─ src/
+│  ├─ App.jsx           # Main UI & state
+│  ├─ App.css           # Layout & pixel panel styling
+│  ├─ index.css         # Global styles & pixel background
+│  └─ components/       # (search, cards, modal, etc.)
+├─ vite.config.js       # Vite config with /api proxy
+├─ package.json
+└─ README.md
+
+# install dependencies
+npm install
+
+# start the API proxy (port 4000)
+npm run server
+
+# in another terminal, start the Vite dev server
+npm run dev
+
+By default Vite runs on http://localhost:5173/ or 5174/.
+The frontend uses /api/... routes which are proxied to http://localhost:4000.
+
+🧩 Possible next steps
+
+💾 Cache the last successful search in localStorage
+
+🧪 Add tests for the Express proxy and main UI
+
+📱 Improve mobile layout & accessibility 
