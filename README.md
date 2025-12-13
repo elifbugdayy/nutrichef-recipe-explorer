@@ -1,4 +1,5 @@
 # NutriChef – Calorie-Aware Recipe Explorer
+[![NutriChef Home](screenshot/nutrichef-home.png)](screenshot/nutrichef-home.png)
 
 NutriChef is a pixel-styled recipe search app that helps users discover calorie-aware meals based on the ingredients they have at home.
 
@@ -50,22 +51,3 @@ nutrichef-recipe-explorer/
 ├─ package.json
 └─ README.md
 
-# install dependencies
-npm install
-
-# start the API proxy (port 4000)
-npm run server
-
-# in another terminal, start the Vite dev server
-npm run dev
-
-By default Vite runs on http://localhost:5173/ or 5174/.
-The frontend uses /api/... routes which are proxied to http://localhost:4000.
-
-🧩 Possible next steps
-
-💾 Cache the last successful search in localStorage
-
-🧪 Add tests for the Express proxy and main UI
-
-📱 Improve mobile layout & accessibility 
